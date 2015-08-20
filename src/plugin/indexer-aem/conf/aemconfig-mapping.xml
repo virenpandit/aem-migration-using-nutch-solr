@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<aemMappingConfig>
+    <doc id="ourhotels-hotel">
+        <conditions>
+            <rule matchKey="pageKey1" regex="ourhotels" />
+            <rule matchKey="pageKey2" regex="hotel" />
+        </conditions>
+        <actions>
+            <action id="ourhotels-hotel-action1">
+                <key>
+                    <node name="content" type="LITERAL" />
+                    <node name="trypcontentdata" type="LITERAL" />
+                    <node name="hotelinfo" type="LITERAL" />
+                    <node name="hotelCode" type="META" />
+                </key>
+                <properties>
+                    <property name="hotelcode" key="hotelCode" />
+                    <property name="address" key="hotelAddres" />
+                    <property name="contactemail" key="hotelEmail" />
+                    <property name="contactphone" key="hotelTel" />
+                </properties>
+            </action>
+            <action id="ourhotels-hotel-action2">
+                <key>
+                    <node name="content" type="LITERAL" />
+                    <node name="trypcontentdata" type="LITERAL" />
+                    <node name="hotelinfo" type="LITERAL" />
+                    <node name="hotelCode" type="META" />
+                    <node name="pageKey2" type="META" />
+                </key>
+                <properties>
+                    <property name="hotelItemSummaryText" key="hotelItemSummaryText" />
+                    <property name="hotelItemDetails" key="hotelItemDetails" />
+                    <property name="hotelAmenities" key="hotelAmenities" />
+                    <property name="content" key="content" />
+                    <property name="title" key="title" />
+                    <property name="itemSummaryTitle3" key="itemSummaryTitle3" />
+                    <property name="migratedurl" key="url" />
+                </properties>
+            </action>
+        </actions>
+    </doc>
+    <doc id="ourhotels-conventions">
+        <conditions>
+            <rule matchKey="pageKey1" regex="ourhotels" />
+            <rule matchKey="pageKey2" regex="conventions" />
+        </conditions>
+        <actions>
+            <action id="ourhotels-conventions-action1">
+                <key>
+                    <node name="content" type="LITERAL" />
+                    <node name="trypcontentdata" type="LITERAL" />
+                    <node name="hotelinfo" type="LITERAL" />
+                    <node name="hotelCode" type="META" />
+                    <node name="pageKey2" type="META" />
+                </key>
+                <properties>
+                    <property name="hotelItemSummaryText" key="hotelItemSummaryText" />
+                    <property name="content" key="content" />
+                    <property name="title" key="title" />
+                    <property name="itemSummaryTitle3" key="itemSummaryTitle3" />
+                    <property name="migratedurl" key="url" />
+                </properties>
+            </action>
+        </actions>
+    </doc>
+</aemMappingConfig>

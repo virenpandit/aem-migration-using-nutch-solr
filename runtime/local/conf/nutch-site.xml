@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+
+<!-- Put site-specific property overrides in this file. -->
+
+<configuration>
+<property>
+  <name>http.agent.name</name>
+  <value>nutch</value>
+</property>
+<property>
+  <name>solr.server.url</name>
+  <value>http://127.0.0.1:8983/solr/</value>
+  <description>
+      Defines the Solr URL into which data should be indexed using the
+      indexer-solr plugin.
+  </description>
+</property>
+
+<property>
+  <name>solr.mapping.file</name>
+  <value>solrindex-mapping.xml</value>
+  <description>
+  Defines the name of the file that will be used in the mapping of internal
+  nutch field names to solr index fields as specified in the target Solr schema.
+  </description>
+</property>
+
+<property>
+  <name>solr.commit.size</name>
+  <value>5</value>
+  <description>
+  Defines the number of documents to send to Solr in a single update batch.
+  Decrease when handling very large documents to prevent Nutch from running
+  out of memory. NOTE: It does not explicitly trigger a server side commit.
+  </description>
+</property>
+
+<property>
+  <name>solr.commit.index</name>
+  <value>true</value>
+  <description>
+  When closing the indexer, trigger a commit to the Solr server.
+  </description>
+</property>
+<!--
+<property>
+  <name>wyngrep.tags</name>
+  <value></value>
+  <description>
+    To be used in conjunction with features introduced in NUTCH-655, which allows
+    for custom metatags to be injected alongside your crawl URLs. Specifying those
+    custom tags here will allow for their propagation into a pages outlinks, as
+    well as allow for them to be included as part of an index.
+    Values should be comma-delimited. ("tag1,tag2,tag3") Do not pad the tags with
+    white-space at their boundaries, if you are using anything earlier than Hadoop-0.21.
+  </description>
+</property>
+-->
+<property>
+  <name>plugin.includes</name>
+  <value>protocol-http|urlfilter-regex|parse-(html|tika)|xpath-filter|index-(basic|anchor)|indexer-aem|indexer-solr|scoring-opic|urlnormalizer-(pass|regex|basic)</value>
+  <description>Regular expression naming plugin directory names to
+  include.  Any plugin not matching this expression is excluded.
+  In any case you need at least include the nutch-extensionpoints plugin. By
+  default Nutch includes crawling just HTML and plain text via HTTP,
+  and basic indexing and search plugins. In order to use HTTPS please enable
+  protocol-httpclient, but be aware of possible intermittent problems with the
+  underlying commons-httpclient library.
+  Viren-Custom: protocol-http|urlfilter-regex|parse-(html|tika)|xpath-filter|index-(omit|basic|anchor)|indexer-solr|scoring-opic|urlnormalizer-(pass|regex|basic)
+  </description>
+</property>
+
+<property>
+  <name>fetcher.server.min.delay</name>
+  <value>0.0</value>
+  <description>The minimum number of seconds the fetcher will delay between 
+  successive requests to the same server. This value is applicable ONLY
+  if fetcher.threads.per.queue is greater than 1 (i.e. the host blocking
+  is turned off).</description>
+</property>
+<property>
+  <name>fetcher.server.delay</name>
+  <value>0.0</value>
+  <description>The number of seconds the fetcher will delay between
+   successive requests to the same server. Note that this might get
+   overriden by a Crawl-Delay from a robots.txt and is used ONLY if
+   fetcher.threads.per.queue is set to 1.
+   </description>
+</property>
+<property>
+  <name>fetcher.threads.per.queue</name>
+  <value>10</value>
+  <description>This number is the maximum number of threads that
+    should be allowed to access a queue at one time. Setting it to
+    a value > 1 will cause the Crawl-Delay value from robots.txt to
+    be ignored and the value of fetcher.server.min.delay to be used
+    as a delay between successive requests to the same server instead
+    of fetcher.server.delay.
+   </description>
+</property>
+
+<property>
+    <name>filter.xpath.file</name>
+    <value>xpathfilter-conf.xml</value>
+    <description>
+           Configuration file of the xml/html parser/indexing filter.
+           Definition of the xpath - field mappings.
+    </description>
+</property>
+<property>
+      <name>filter.index.omit.file</name>
+      <value>omit-indexfilter-conf.xml</value>
+      <description>
+          Configuration file of the omit indexing filter.
+          Black/white list of permitted indexing.
+      </description>
+</property>
+
+
+<property>
+  <name>fetcher.queue.depth.multiplier</name>
+  <value>50</value>
+  <description>(EXPERT)The fetcher buffers the incoming URLs into queues based on the [host|domain|IP]
+  (see param fetcher.queue.mode). The depth of the queue is the number of threads times the value of this parameter.
+  A large value requires more memory but can improve the performance of the fetch when the order of the URLS in the fetch list
+  is not optimal.
+  </description>
+</property>
+<property>
+  <name>http.redirect.max</name>
+  <value>100</value>
+  <description>The maximum number of redirects the fetcher will follow when
+  trying to fetch a page. If set to negative or 0, fetcher won't immediately
+  follow redirected URLs, instead it will record them for later fetching.
+  </description>
+</property>
+<property>
+  <name>file.content.limit</name>
+  <value>-1</value>
+  <description>The length limit for downloaded content using the file://
+  protocol, in bytes. If this value is nonnegative (>=0), content longer
+  than it will be truncated; otherwise, no truncation at all. Do not
+  confuse this setting with the http.content.limit setting.
+  </description>
+</property>
+
+<property>
+  <name>aem.server.url</name>
+  <value>http://192.168.56.1:4502/crx/server</value>
+  <description>
+      Defines the AEM URL into which data should be indexed using the
+      indexer-aem plugin.
+  </description>
+</property>
+<property>
+  <name>aem.auth.username</name>
+  <value>admin</value>
+  <description>
+      Defines the AEM Username for connecting to the AEM server using the
+      indexer-aem plugin
+  </description>
+</property>
+<property>
+  <name>aem.auth.password</name>
+  <value>admin</value>
+  <description>
+      Defines the AEM Password for connecting to the AEM server using the
+      indexer-aem plugin
+  </description>
+</property>
+
+<property>
+  <name>file.content.limit</name>
+  <value>-1</value>
+  <description>The length limit for downloaded content using the file://
+  protocol, in bytes. If this value is nonnegative (>=0), content longer
+  than it will be truncated; otherwise, no truncation at all. Do not
+  confuse this setting with the http.content.limit setting.
+  </description>
+</property>
+<property>
+  <name>http.content.limit</name>
+  <value>-1</value>
+  <description>The length limit for downloaded content using the http://
+  protocol, in bytes. If this value is nonnegative (>=0), content longer
+  than it will be truncated; otherwise, no truncation at all. Do not
+  confuse this setting with the file.content.limit setting.
+  </description>
+</property>
+
+<property>
+    <name>aem.filter.file</name>
+    <value>aemconfig-mapping.xml</value>
+    <description>
+           Configuration file of the aem-indexer.
+    </description>
+</property>
+</configuration>
