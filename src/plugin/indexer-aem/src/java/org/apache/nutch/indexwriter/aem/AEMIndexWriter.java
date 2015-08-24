@@ -63,14 +63,14 @@ public class AEMIndexWriter implements IndexWriter, AEMConstants {
             if(null!=aemMappingConfig && null!=aemMappingConfig.getDoc()) {
             LOG.debug("Evaluating rules from: " + AEM_MAPPING_XML + ", total rules=" + aemMappingConfig.getDoc().size());
                 for( AemMappingConfig.Doc doc: aemMappingConfig.getDoc() ) {
-                    LOG.debug("Evaluating against aemconfig-mapping doc: " + doc.getId());
+                    // LOG.debug("Evaluating against aemconfig-mapping doc: " + doc.getId());
                     boolean matchesMappingRules = true;
 
                     if(null!=doc.getConditions() && null!=doc.getConditions().getRule()) {
-                        LOG.debug("Evaluating total of " + doc.getConditions().getRule().size() + " rules");
+                        // LOG.debug("Evaluating total of " + doc.getConditions().getRule().size() + " rules");
                         for( AemMappingConfig.Doc.Conditions.Rule rule: doc.getConditions().getRule()) {
-                            if(!matchesDocument(nutchDoc, rule.getMatchKey(), rule.getRegex())) {
-                                LOG.debug("Skipping this aemconfig-mapping entry...Rules did not match");
+                            if(!matchesDocument(nutchDoc, rule.getMatchKey(), rule.getRegex(), rule.getMatchType())) {
+                                // LOG.debug("Skipping this aemconfig-mapping entry...Rules did not match");
                                 matchesMappingRules = false;
                                 break;
                             }
@@ -83,7 +83,7 @@ public class AEMIndexWriter implements IndexWriter, AEMConstants {
                                     LOG.debug("Executing Actions: " + action.getId());
                                     String nodeName = "";
                                     javax.jcr.Node jcrNode = null;
-                                    LOG.debug("Creating JCR Node structure");
+                                    // LOG.debug("Creating JCR Node structure");
                                     for( AemMappingConfig.Doc.Actions.Action.Key.Node node: action.getKey().getNode()) {
                                         // nodeName = nodeName + "/" + getJCRNodeName(nutchDoc, node.getName(), node.getType());
                                         // jcrNode = createJCRNodeIfMissing(nodeName, session);
@@ -92,7 +92,7 @@ public class AEMIndexWriter implements IndexWriter, AEMConstants {
                                         jcrNode = createJCRNodeIfMissing(nodeName, "cq:Page", jcrNode, session);
                                     }
 
-                                    LOG.debug("Setting JCR Node properties");
+                                    // LOG.debug("Setting JCR Node properties");
                                     // Now that we have the hierarchy all created and the content jcrNode, let's add attributes to it
                                     if(null!=jcrNode) {
                                         for( AemMappingConfig.Doc.Actions.Action.Properties.Property property: action.getProperties().getProperty() ) {
@@ -134,24 +134,49 @@ public class AEMIndexWriter implements IndexWriter, AEMConstants {
 
 
     // String array comparison not supported yet!
-    private boolean matchesDocument(NutchDocument nutchDoc, String key, String regex) {
+    private boolean matchesDocument(NutchDocument nutchDoc, String matchKey, String regex, String matchType) {
         boolean isMatch = false;
-        LOG.debug("Inside matchesDocument: Checking if Nutch has field with key: "  + key + " and matching pattern: " + regex);
+        // LOG.debug("Inside matchesDocument: Checking if Nutch has field with matchKey: "  + matchKey + 
+                    // " and matching pattern: " + regex + " and matchType: " + matchType);
         if(null!=nutchDoc && null!=nutchDoc.getFieldNames()) {
-            LOG.debug("nutchDoc.getFieldNames().size(): " + nutchDoc.getFieldNames().size());
-            for( String fieldName: nutchDoc.getFieldNames() ) {
-                Pattern pattern = Pattern.compile(regex);
-                // LOG.debug("Eval: NutchField(key=" + fieldName + ", value: " + nutchDoc.getFieldValue(fieldName) + ") against Pattern(Key: " + key + ", value: " + regex + ")");
-                if(StringUtils.equalsIgnoreCase(fieldName, key) && pattern.matcher((String)nutchDoc.getFieldValue(fieldName)).matches()) {
-                    LOG.debug("matchesDocument: NutchField with key: "  + key + " and pattern: " + regex + " matches crawled field: " + nutchDoc.getFieldValue(fieldName));
+            // LOG.debug("nutchDoc.getFieldNames().size(): " + nutchDoc.getFieldNames().size());
+            matchType = StringUtils.defaultIfBlank(matchType, CONTAINS);
+            switch (matchType) {
+                case DOES_NOT_CONTAIN:
                     isMatch = true;
+                    for( String fieldName: nutchDoc.getFieldNames() ) {
+                        Pattern pattern = Pattern.compile(regex);
+                        // LOG.debug("Eval: NutchField(fieldName=" + fieldName + ", value: " + nutchDoc.getFieldValue(fieldName) + ") against Pattern(matchKey: " + matchKey + ", value: " + regex + ")");
+                        if(StringUtils.equalsIgnoreCase(fieldName, matchKey) && pattern.matcher((String)nutchDoc.getFieldValue(fieldName)).matches()) {
+                            // LOG.debug("matchesDocument: NutchField with matchKey: "  + matchKey +
+                                        // ", pattern: " + regex + ", matchType: " + matchType + " matches crawled field: " + 
+                                        // nutchDoc.getFieldValue(fieldName));
+                            isMatch = false;
+                            break;
+                        }
+                    }
                     break;
-                }
+                case IS_MISSING:
+                    isMatch = !nutchDoc.getFieldNames().contains(matchKey);
+                    break;
+                case CONTAINS: default:
+                    for( String fieldName: nutchDoc.getFieldNames() ) {
+                        Pattern pattern = Pattern.compile(regex);
+                        // LOG.debug("Eval: NutchField(fieldName=" + fieldName + ", value: " + nutchDoc.getFieldValue(fieldName) + ") against Pattern(matchKey: " + matchKey + ", value: " + regex + ")");
+                        if(StringUtils.equalsIgnoreCase(fieldName, matchKey) && pattern.matcher((String)nutchDoc.getFieldValue(fieldName)).matches()) {
+                            LOG.debug("matchesDocument: NutchField with matchKey: "  + matchKey + 
+                                        " and pattern: " + regex + ", matchType: " + matchType + " matches crawled field: " + 
+                                        nutchDoc.getFieldValue(fieldName));
+                            isMatch = true;
+                            break;
+                        }
+                    }
+                    break;
             }
         } else {
             LOG.warn("Nutch document has no fields!");
         }
-        LOG.debug("matchesDocument: for key: "  + key + " and matching pattern: " + regex + " returning " + isMatch);
+        LOG.debug("matchesDocument: criteria: matchKey:"  + matchKey + ", regex:" + regex + ", matchType:" + matchType + " returning " + isMatch);
         return isMatch;
     }
 

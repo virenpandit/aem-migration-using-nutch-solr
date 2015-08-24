@@ -34,6 +34,9 @@ public interface AEMConstants {
     public static final String PAGETYPE_YOURMEETINGS = "yourmeetings";
     public static final String PAGETYPE_SWEETDEALS = "sweetdeals";
     
-    public static final String JCRROOT = "/content/trypcontentdata";
     public static final String LITERAL = "LITERAL";
+    public static final String META = "META";
+    public static final String CONTAINS = "CONTAINS";
+    public static final String DOES_NOT_CONTAIN = "DOES_NOT_CONTAIN";
+    public static final String IS_MISSING = "IS_MISSING";
 }

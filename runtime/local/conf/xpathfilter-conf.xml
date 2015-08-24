@@ -33,17 +33,24 @@
 		<!-- (O)concatDelimiter: The delimiter by which the nodes will be joinded (DEFAULT: EMPTY STRING) -->
 
         <field name="hotelCode" xPath="//input[contains(@name, 'codigoHotel')]" multivalued="false" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
-        
+
         <field name="pageKey1" xPath="//div[contains(@class,'menu')]//a[@class='active']" multivalued="false" type="STRING" concat="false" concatDelimiter=" " trimXPathData="true"/>
         <field name="pageKey2" xPath="//div[contains(@class,'sub-menu')]//div[contains(@class,'men')]/ul/li[contains(@class,'active')]" multivalued="false" type="STRING" concat="false" concatDelimiter=" " trimXPathData="true"/>
 
         <field name="hotelAddress" xPath="//div[contains(@class,'street-address')]/text()" multivalued="false" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
 
+        <!-- Hotels Page: Title1 -->
+        <field name="hotelPageTitle1" xPath="//div[contains(@class,'cabecera')]//h1" multivalued="false" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
+        
+        <field name="hotelCertifications" xPath="//div[contains(@class,'base')]//p" multivalued="true" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
+        
+        <field name="hotelShortDesc" xPath="//div[contains(@class,'base')]/node()[preceding-sibling::br[1] and count(preceding-sibling::br)=2]" multivalued="false" type="STRING" concat="true" concatDelimiter=" " trimXPathData="false" />
+
         <field name="itemSummaryTitle1" xPath="//div[contains(@class,'base')]/h1/span" multivalued="false" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
         <field name="itemSummaryTitle2" xPath="//div[contains(@class,'base')]/h2/span" multivalued="false" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
         <field name="itemSummaryTitle3" xPath="//div[contains(@class,'base')]/h3/span" multivalued="false" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
 
-        <field name="hotelItemSummaryText" xPath="//div[contains(@class,'base')]/text()" multivalued="false" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
+        <field name="hotelItemSummaryText" xPath="//div[contains(@class,'base')]/text()" multivalued="false" type="STRING" concat="true" concatDelimiter=" " trimXPathData="false"/>
 
         <field name="hotelItemSummaryAsList" xPath="//div[contains(@class,'base')]/ul/li" multivalued="true" type="STRING_ARRAY" concat="false" concatDelimiter=" " trimXPathData="false"/>
         <field name="hotelItemDetails" xPath="//div[contains(@class,'base')]/p" multivalued="false" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
@@ -53,13 +60,14 @@
         <field name="hotelEmail" xPath="//span[contains(@class,'email')]/a/text()" multivalued="false" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
         <field name="hotelAmenities" xPath="//div[contains(@class,'amenities')]/ul/li" multivalued="true" type="STRING_ARRAY" concat="false" concatDelimiter=" " trimXPathData="false"/>
 
-        
+
         <!-- For Non-Property (Hotel) Pages -->
-        <field name="contentPage_List1Title1" xPath="//div[contains(@class,'hab-about')]//div[contains(@class,'text')]/h3/text()" multivalued="true" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
-        <field name="contentPage_List1Title2" xPath="//div[contains(@class,'hab-about')]//div[contains(@class,'text')]/strong" multivalued="true" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
-        <field name="contentPage_List1Text" xPath="//div[contains(@class,'hab-about')]//div[contains(@class,'text')]/text()" multivalued="true" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
-        <field name="contentPage_List1SubList_Text" xPath="//div[contains(@class,'hab-about')]//div[contains(@class,'text')]/table//td" multivalued="true" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
+        <field name="contentPageList1Title1" xPath="//div[contains(@class,'hab')]//div[contains(@class,'text')]/h3/text()" multivalued="true" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
+        <field name="contentPageList1Title2" xPath="//div[contains(@class,'hab')]//div[contains(@class,'text')]/strong" multivalued="true" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
+        <field name="contentPageList1Text" xPath="//div[contains(@class,'hab')]//div[contains(@class,'text')]/text()" multivalued="true" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
+        <field name="contentPageList1SubListText" xPath="//div[contains(@class,'hab')]//div[contains(@class,'text')]/table//td" multivalued="true" type="STRING" concat="false" concatDelimiter=" " trimXPathData="false"/>
         <!-- End: For non-property pages -->
+
 
 
         <!--

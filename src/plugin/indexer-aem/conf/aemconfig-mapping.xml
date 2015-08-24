@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    <rule>...</rule>
+        Rule.matchType can be: CONTAINS(default), DOES_NOT_CONTAIN, IS_MISSING
 
+    <key><node>...</node></key>
+        Node.type can be: LITERAL(default), META(substituted with parameter-value for META from Nutch Doc)
+-->
 <aemMappingConfig>
     <doc id="ourhotels-hotel">
         <conditions>
-            <rule matchKey="pageKey1" regex="ourhotels" />
-            <rule matchKey="pageKey2" regex="hotel" />
+            <rule matchKey="pageKey1" regex="ourhotels" matchType="CONTAINS" />
+            <rule matchKey="pageKey2" regex="hotel" matchType="CONTAINS" />
         </conditions>
         <actions>
             <action id="ourhotels-hotel-action1">
@@ -15,10 +21,13 @@
                     <node name="hotelCode" type="META" />
                 </key>
                 <properties>
-                    <property name="hotelcode" key="hotelCode" />
-                    <property name="address" key="hotelAddres" />
-                    <property name="contactemail" key="hotelEmail" />
-                    <property name="contactphone" key="hotelTel" />
+                    <property name="url" key="url" />
+                    <property name="hotelCode" key="hotelCode" />
+                    <property name="hotelAddress" key="hotelAddress" />
+                    <property name="hotelEmail" key="hotelEmail" />
+                    <property name="hotelTel" key="hotelTel" />
+                    <property name="hotelCertifications" key="hotelCertifications" />
+                    <property name="hotelShortDesc" key="hotelShortDesc" />
                 </properties>
             </action>
             <action id="ourhotels-hotel-action2">
@@ -30,21 +39,20 @@
                     <node name="pageKey2" type="META" />
                 </key>
                 <properties>
-                    <property name="hotelItemSummaryText" key="hotelItemSummaryText" />
+                    <property name="url" key="url" />
                     <property name="hotelItemDetails" key="hotelItemDetails" />
                     <property name="hotelAmenities" key="hotelAmenities" />
-                    <property name="content" key="content" />
-                    <property name="title" key="title" />
+                    <property name="hotelPageTitle1" key="hotelPageTitle1" />
                     <property name="itemSummaryTitle3" key="itemSummaryTitle3" />
-                    <property name="migratedurl" key="url" />
+                    <property name="hotelItemSummaryText" key="hotelItemSummaryText" />
                 </properties>
             </action>
         </actions>
     </doc>
     <doc id="ourhotels-conventions">
         <conditions>
-            <rule matchKey="pageKey1" regex="ourhotels" />
-            <rule matchKey="pageKey2" regex="conventions" />
+            <rule matchKey="pageKey1" regex="ourhotels" matchType="CONTAINS" />
+            <rule matchKey="pageKey2" regex="conventions" matchType="CONTAINS" />
         </conditions>
         <actions>
             <action id="ourhotels-conventions-action1">
@@ -56,13 +64,157 @@
                     <node name="pageKey2" type="META" />
                 </key>
                 <properties>
-                    <property name="hotelItemSummaryText" key="hotelItemSummaryText" />
-                    <property name="content" key="content" />
-                    <property name="title" key="title" />
+                    <property name="url" key="url" />
+                    <property name="hotelPageTitle1" key="hotelPageTitle1" />
                     <property name="itemSummaryTitle3" key="itemSummaryTitle3" />
-                    <property name="migratedurl" key="url" />
+                    <property name="hotelItemSummaryText" key="hotelItemSummaryText" />
                 </properties>
             </action>
         </actions>
     </doc>
+    <doc id="ourhotels-rooms">
+        <conditions>
+            <rule matchKey="pageKey1" regex="ourhotels" matchType="CONTAINS" />
+            <rule matchKey="pageKey2" regex="rooms" matchType="CONTAINS" />
+        </conditions>
+        <actions>
+            <action id="ourhotels-rooms-action1">
+                <key>
+                    <node name="content" type="LITERAL" />
+                    <node name="trypcontentdata" type="LITERAL" />
+                    <node name="hotelinfo" type="LITERAL" />
+                    <node name="hotelCode" type="META" />
+                    <node name="pageKey2" type="META" />
+                </key>
+                <properties>
+                    <property name="url" key="url" />
+                    <property name="itemSummaryTitle3" key="itemSummaryTitle3" />
+                    <property name="hotelItemSummaryAsList" key="hotelItemSummaryAsList" />
+                    <property name="hotelRoomTypeTitle" key="hotelRoomTypeTitle" />
+                    <property name="hotelRoomTypeDescription" key="hotelRoomTypeDescription" />
+                </properties>
+            </action>
+        </actions>
+    </doc>
+    <doc id="ourhotels-services">
+        <conditions>
+            <rule matchKey="pageKey1" regex="ourhotels" matchType="CONTAINS" />
+            <rule matchKey="pageKey2" regex="services" matchType="CONTAINS" />
+        </conditions>
+        <actions>
+            <action id="ourhotels-services-action1">
+                <key>
+                    <node name="content" type="LITERAL" />
+                    <node name="trypcontentdata" type="LITERAL" />
+                    <node name="hotelinfo" type="LITERAL" />
+                    <node name="hotelCode" type="META" />
+                    <node name="pageKey2" type="META" />
+                </key>
+                <properties>
+                    <property name="url" key="url" />
+                    <property name="itemSummaryTitle3" key="itemSummaryTitle3" />
+                    <property name="hotelItemSummaryText" key="hotelItemSummaryText" />
+                </properties>
+            </action>
+        </actions>
+    </doc>
+    <doc id="ourhotels-restaurants">
+        <conditions>
+            <rule matchKey="pageKey1" regex="ourhotels" matchType="CONTAINS" />
+            <rule matchKey="pageKey2" regex="restaurants" matchType="CONTAINS" />
+        </conditions>
+        <actions>
+            <action id="ourhotels-restaurants-action1">
+                <key>
+                    <node name="content" type="LITERAL" />
+                    <node name="trypcontentdata" type="LITERAL" />
+                    <node name="hotelinfo" type="LITERAL" />
+                    <node name="hotelCode" type="META" />
+                    <node name="pageKey2" type="META" />
+                </key>
+                <properties>
+                    <property name="url" key="url" />
+                    <property name="itemSummaryTitle3" key="itemSummaryTitle3" />
+                    <property name="hotelItemSummaryText" key="hotelItemSummaryText" />
+                </properties>
+            </action>
+        </actions>
+    </doc>
+
+    <doc id="ourculture">
+        <conditions>
+            <rule matchKey="pageKey1" regex="ourculture" matchType="CONTAINS" />
+            <rule matchKey="pageKey2" matchType="IS_MISSING" />
+        </conditions>
+        <actions>
+            <action id="ourculture-action1">
+                <key>
+                    <node name="content" type="LITERAL" />
+                    <node name="trypcontentdata" type="LITERAL" />
+                    <node name="general" type="LITERAL" />
+                    <node name="abouttryp" type="LITERAL" />
+                </key>
+                <properties>
+                    <property name="url" key="url" />
+                    <property name="itemSummaryTitle1" key="itemSummaryTitle1" />
+                    <property name="itemSummaryTitle2" key="itemSummaryTitle2" />
+                    <property name="hotelItemSummaryText" key="hotelItemSummaryText" />
+                    <property name="contentPageList1Title1" key="contentPageList1Title1" />
+                    <property name="contentPageList1Title2" key="contentPageList1Title2" />
+                    <property name="contentPageList1Text" key="contentPageList1Text" />
+                    <property name="contentPageList1SubListText" key="contentPageList1SubListText" />
+                </properties>
+            </action>
+        </actions>
+    </doc>
+    <doc id="ourculture-subpages">
+        <conditions>
+            <rule matchKey="pageKey1" regex="ourculture" matchType="CONTAINS" />
+            <rule matchKey="pageKey2" regex="(.*)" matchType="CONTAINS" />
+        </conditions>
+        <actions>
+            <action id="ourculture-subpages-action1">
+                <key>
+                    <node name="content" type="LITERAL" />
+                    <node name="trypcontentdata" type="LITERAL" />
+                    <node name="general" type="LITERAL" />
+                    <node name="abouttryp" type="LITERAL" />
+                    <node name="pageKey2" type="META" />
+                </key>
+                <properties>
+                    <property name="url" key="url" />
+                    <property name="itemSummaryTitle1" key="itemSummaryTitle1" />
+                    <property name="hotelItemSummaryText" key="hotelItemSummaryText" />
+                    <property name="hotelItemSummaryAsList" key="hotelItemSummaryAsList" />
+                </properties>
+            </action>
+        </actions>
+    </doc>
+
+
+    <doc id="yourmeetings">
+        <conditions>
+            <rule matchKey="pageKey1" regex="yourmeetings" matchType="CONTAINS" />
+            <rule matchKey="pageKey2" matchType="IS_MISSING" />
+        </conditions>
+        <actions>
+            <action id="yourmeetings-action1">
+                <key>
+                    <node name="content" type="LITERAL" />
+                    <node name="trypcontentdata" type="LITERAL" />
+                    <node name="general" type="LITERAL" />
+                    <node name="yourmeetings" type="LITERAL" />
+                </key>
+                <properties>
+                    <property name="url" key="url" />
+                    <property name="itemSummaryTitle1" key="itemSummaryTitle1" />
+                    <property name="hotelItemSummaryText" key="hotelItemSummaryText" />
+                    <property name="contentPageList1Title1" key="contentPageList1Title1" />
+                    <property name="contentPageList1Title2" key="contentPageList1Title2" />
+                    <property name="contentPageList1Text" key="contentPageList1Text" />
+                    <property name="contentPageList1SubListText" key="contentPageList1SubListText" />
+                </properties>
+            </action>
+        </actions>
+    </doc>    
 </aemMappingConfig>

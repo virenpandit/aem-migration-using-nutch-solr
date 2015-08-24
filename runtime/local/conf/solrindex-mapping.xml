@@ -40,12 +40,14 @@
     <field dest="tstamp" source="tstamp"/>
 
     <field dest="hotelCode" source="hotelCode"/>
-    
     <field dest="pageKey1" source="pageKey1"/>
     <field dest="pageKey2" source="pageKey2"/>
     
     <field dest="hotelAddress" source="hotelAddress"/>
+    <field dest="hotelCertifications" source="hotelCertifications"/>
+    <field dest="hotelShortDesc" source="hotelShortDesc"/>
 
+    <field dest="hotelPageTitle1" source="hotelPageTitle1"/>
     <field dest="itemSummaryTitle1" source="itemSummaryTitle1"/>
     <field dest="itemSummaryTitle2" source="itemSummaryTitle2"/>
     <field dest="itemSummaryTitle3" source="itemSummaryTitle3"/>
@@ -59,10 +61,10 @@
     <field dest="hotelEmail" source="hotelEmail"/>
     <field dest="hotelAmenities" source="hotelAmenities"/>
 
-    <field dest="contentPage_List1Title1" source="contentPage_List1Title1"/>
-    <field dest="contentPage_List1Title2" source="contentPage_List1Title2"/>
-    <field dest="contentPage_List1Text" source="contentPage_List1Text"/>
-    <field dest="contentPage_List1SubList_Text" source="contentPage_List1SubList_Text"/>
+    <field dest="contentPageList1Title1" source="contentPageList1Title1"/>
+    <field dest="contentPageList1Title2" source="contentPageList1Title2"/>
+    <field dest="contentPageList1Text" source="contentPageList1Text"/>
+    <field dest="contentPageList1SubListText" source="contentPageList1SubListText"/>
 
   </fields>
   <uniqueKey>id</uniqueKey>

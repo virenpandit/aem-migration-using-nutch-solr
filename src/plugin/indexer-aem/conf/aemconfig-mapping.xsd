@@ -13,6 +13,7 @@
                       <xsd:complexType>
                         <xsd:attribute name="matchKey" type="xsd:string" />
                         <xsd:attribute name="regex" type="xsd:string" />
+                        <xsd:attribute name="matchType" type="xsd:string" />
                       </xsd:complexType>
                     </xsd:element>
                   </xsd:sequence>

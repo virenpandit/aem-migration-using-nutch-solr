@@ -374,11 +374,13 @@
 
     <dynamicField name="*_coordinate" type="tdouble" indexed="true" stored="false"/>
 
-    <field name="mydiv" type="string" stored="true" indexed="true"/>
     <field name="hotelCode" type="string" stored="true" indexed="true"/>
     <field name="pageKey1" type="string" stored="true" indexed="true"/>
     <field name="pageKey2" type="string" stored="true" indexed="true"/>
     <field name="hotelAddress" type="string" stored="true" indexed="true"/>
+    <field name="hotelShortDesc" type="string" stored="true" indexed="true"/>
+    <field name="hotelCertifications" type="string" stored="true" indexed="true" multiValued="true"/>
+    <field name="hotelPageTitle1" type="string" stored="true" indexed="true"/>
     <field name="itemSummaryTitle1" type="string" stored="true" indexed="true"/>
     <field name="itemSummaryTitle2" type="string" stored="true" indexed="true"/>
     <field name="itemSummaryTitle3" type="string" stored="true" indexed="true"/>
@@ -391,10 +393,10 @@
     <field name="hotelEmail" type="string" stored="true" indexed="true"/>
     <field name="hotelAmenities" type="string" stored="true" indexed="true" multiValued="true"/>
 
-    <field name="contentPage_List1Title1" type="string" stored="true" indexed="true" multiValued="true"/>
-    <field name="contentPage_List1Title2" type="string" stored="true" indexed="true" multiValued="true"/>
-    <field name="contentPage_List1Text" type="string" stored="true" indexed="true" multiValued="true"/>
-    <field name="contentPage_List1SubList_Text" type="string" stored="true" indexed="true" multiValued="true"/>
+    <field name="contentPageList1Title1" type="string" stored="true" indexed="true" multiValued="true"/>
+    <field name="contentPageList1Title2" type="string" stored="true" indexed="true" multiValued="true"/>
+    <field name="contentPageList1Text" type="string" stored="true" indexed="true" multiValued="true"/>
+    <field name="contentPageList1SubListText" type="string" stored="true" indexed="true" multiValued="true"/>
 
     <dynamicField name="nutch_*" type="string" indexed="true" stored="string"/>
 

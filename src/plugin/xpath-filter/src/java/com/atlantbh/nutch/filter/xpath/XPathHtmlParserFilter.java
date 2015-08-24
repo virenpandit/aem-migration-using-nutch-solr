@@ -200,7 +200,7 @@ public class XPathHtmlParserFilter implements HtmlParseFilter {
 								// Extract data	
 								String tempValue = FilterUtils.extractTextContentFromRawNode(node);
 								tempValue = filterValue(tempValue, trim);
-								
+
 								// Concatenate tempValue to value
 								if(StringUtils.isNotBlank(tempValue)) {
 									if(value.isEmpty()) {
@@ -208,10 +208,8 @@ public class XPathHtmlParserFilter implements HtmlParseFilter {
 									} else {
 										value = value + concatDelimiter + tempValue;
 									}
-                                    
 								}
 							}
-							
 							// Add the extracted data to meta
 							if(StringUtils.isNotBlank(value)) {
                                 log.debug("### Adding META-DATA(1): name: " + xPathIndexerPropertiesField.getName() + ", value: " + value);
@@ -230,7 +228,6 @@ public class XPathHtmlParserFilter implements HtmlParseFilter {
 								String value = FilterUtils.extractTextContentFromRawNode(node);					
 								value = filterValue(value, trim);
 								if(StringUtils.isNotBlank(value)) {
-                                    
                                     if(multivalued) {
                                         valueList.add(value);
                                     } else {
@@ -385,8 +382,8 @@ public class XPathHtmlParserFilter implements HtmlParseFilter {
         
         value = StringUtils.chomp(StringUtils.strip(value));
 		// Filter out empty strings and strings made of space, carriage return and tab characters
-		if(!value.isEmpty() && !FilterUtils.isMadeOf(value, " \n\t")) {
-			
+		if(StringUtils.isNotBlank(value) && !FilterUtils.isMadeOf(value, " \n\t")) {
+
 			// Trim data?
 			returnValue = trimValue(value, trim);
 
